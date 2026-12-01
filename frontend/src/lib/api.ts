@@ -317,7 +317,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 
   let response: Response
   try {
-    response = await fetch(path, { ...init, headers })
+    response = await fetch(`https://grievanceiq-hal8.onrender.com${path}`, { ...init, headers })
   } catch {
     throw new ApiError('Cannot reach the GrievanceIQ API. Is the backend running?', 0)
   }
